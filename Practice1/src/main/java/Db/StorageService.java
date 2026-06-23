@@ -107,4 +107,26 @@ public class StorageService{
         Product product = storageDb.getProductByName(productName);
         return product.getId();
     }
+
+    //for http
+    public Product findById(Integer id) {
+        Product product = storageDb.getById(id);
+        return product;
+    }
+
+    public boolean existsByName(String name) {
+        Product product = storageDb.getProductByName(name);
+        return product != null;
+    }
+
+    public synchronized Product insert(Product product){
+        if (existsByName(product.getName())) {
+            return null;
+        }
+        return storageDb.insert(product);
+    }
+
+    public synchronized Product update(Product product) {
+        return storageDb.update(product);
+    }
 }
