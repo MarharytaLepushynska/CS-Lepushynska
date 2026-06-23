@@ -10,6 +10,8 @@ public class Product {
     private Double price;
     private String category;
 
+    public Product() {}
+
     public Product(String name, Integer amount, Double price, String category) {
         this(null, name, amount, price, category);
     }
