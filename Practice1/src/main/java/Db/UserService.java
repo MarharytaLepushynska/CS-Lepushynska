@@ -2,9 +2,6 @@ package Db;
 
 import entities.User;
 
-import java.sql.Connection;
-import java.util.Collection;
-
 public class UserService {
     private UserDb userDb;
 
@@ -19,5 +16,13 @@ public class UserService {
         }
 
         return user;
+    }
+
+    public synchronized void insert(User user) {
+        userDb.incert(user);
+    }
+
+    public void deleteAll() {
+        userDb.deleteAll();
     }
 }

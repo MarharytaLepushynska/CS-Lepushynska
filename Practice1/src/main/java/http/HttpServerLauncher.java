@@ -12,9 +12,10 @@ import java.util.concurrent.Executors;
 public class HttpServerLauncher {
     private static final StorageService storageService = new StorageService();
     private static final UserService userService = new UserService();
+    private HttpServer server;
 
-    public static void start(int port) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+    public void start(int port) throws IOException {
+        server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.setExecutor(Executors.newFixedThreadPool(20));
 
@@ -25,5 +26,11 @@ public class HttpServerLauncher {
 
         server.start();
         System.out.println("Http сервер запущено на порту: " + port);
+    }
+
+    public void stop() {
+        if(server != null) {
+            server.stop(0);
+        }
     }
 }

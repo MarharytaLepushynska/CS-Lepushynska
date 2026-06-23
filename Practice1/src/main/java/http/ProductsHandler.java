@@ -42,6 +42,7 @@ public class ProductsHandler implements HttpHandler {
             Product created = storageService.insert(product);
             if (created == null) {
                 HttpResponseGenerator.sendError(exchange, 409, "Product already exists");
+                return;
             }
 
             HttpResponseGenerator.sendJson(exchange, 201, created);

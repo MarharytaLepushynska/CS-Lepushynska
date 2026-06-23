@@ -126,6 +126,11 @@ public class StorageService{
         return storageDb.insert(product);
     }
 
+    public synchronized int insertReturnId(Product product) {
+        Product product1 = storageDb.insert(product);
+        return product1.getId();
+    }
+
     public synchronized Product update(Product product) {
         return storageDb.update(product);
     }
